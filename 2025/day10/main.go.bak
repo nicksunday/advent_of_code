@@ -1,0 +1,89 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
+
+func main() {
+	inputFile := "input.txt"
+	if len(os.Args) > 1 {
+		inputFile = os.Args[1] + ".input.txt"
+	}
+
+	data, err := os.ReadFile(inputFile)
+	if err != nil {
+		panic(err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(data)), "\n")
+	machines := linesToMachines(lines)
+
+	fmt.Println("Part 1:", part1(machines))
+	fmt.Println("Part 2:", part2(lines))
+}
+
+type Machine struct {
+	lightDiagram     []string
+	buttonSchematics []Button
+	joltageReqs      []int
+}
+
+type Button struct {
+	indexes []int
+}
+
+func linesToMachines(lines []string) []Machine {
+	var machines []Machine
+
+	for _, line := range lines {
+		m := strings.Fields(line)
+
+		lightDiagram := make([]string, len(m[0])-2)
+		for idx := range len(lightDiagram) {
+			lightDiagram[idx] = string(m[0][idx+1])
+
+		}
+
+		buttons := m[1 : len(m)-1]
+		buttonSchematics := make([]Button, len(buttons))
+		for idx := range len(buttonSchematics) {
+			lights := strings.Split(strings.TrimSpace(buttons[idx][1:len(buttons[idx])-1]), ",")
+			lightsInts := make([]int, len(lights))
+			for idx := range len(lights) {
+				light, err := strconv.Atoi(lights[idx])
+				if err != nil {
+					panic(err)
+				}
+				lightsInts[idx] = light
+			}
+			button := Button{lightsInts}
+			buttonSchematics[idx] = button
+		}
+
+		joltages := strings.Split(strings.TrimSpace(m[len(m)-1][1:len(m[len(m)-1])-1]), ",")
+		joltageReqs := make([]int, len(joltages))
+		for idx := range len(joltageReqs) {
+			joltage, err := strconv.Atoi(joltages[idx])
+			if err != nil {
+				panic(err)
+			}
+			joltageReqs[idx] = joltage
+		}
+
+		machine := Machine{lightDiagram: lightDiagram, buttonSchematics: buttonSchematics, joltageReqs: joltageReqs}
+		fmt.Println(machine)
+		machines = append(machines, machine)
+	}
+
+	return machines
+}
+
+func part1(machines []Machine) int {
+	return 0
+}
+
+func part2(lines []string) int {
+	return 0
+}

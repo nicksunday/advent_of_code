@@ -79,5 +79,6 @@ func part1(manifoldDiagram [][]string) int {
 }
 
 func part2(lines []string) int {
+
 	return 0
 }
