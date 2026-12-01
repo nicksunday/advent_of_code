@@ -27,21 +27,12 @@ new year day lang=default_lang:
         rust|rs)
             # Initialize a shared Cargo.toml for the year if it doesn't exist yet
             if [[ ! -f "{{year}}/Cargo.toml" ]]; then
-                cat <<EOF > "{{year}}/Cargo.toml"
-[package]
-name = "aoc-{{year}}"
-version = "0.1.0"
-edition = "2024"
-EOF
+                printf '[package]\nname = "aoc-%s"\nversion = "0.1.0"\nedition = "2024"\n' "{{year}}" > "{{year}}/Cargo.toml"
             fi
 
             # Register this day as a binary in the year's Cargo.toml
-            cat <<EOF >> "{{year}}/Cargo.toml"
+            printf '\n[[bin]]\nname = "day%s"\npath = "day%s/main.rs"\n' "{{day}}" "{{day}}" >> "{{year}}/Cargo.toml"
 
-[[bin]]
-name = "day{{day}}"
-path = "day{{day}}/main.rs"
-EOF
             cp "{{templates}}/main.rs" "$dir/main.rs"
             echo "Created $dir with Rust boilerplate"
             ;;
