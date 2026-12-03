@@ -9,3 +9,7 @@ path = "day01/main.rs"
 
 [dependencies]
 counter = "0.5.7"
+
+[[bin]]
+name = "day2"
+path = "day2/main.rs"
