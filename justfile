@@ -73,3 +73,24 @@ run year day input="":
         exit 1
     fi
 
+# Run tests
+# just test 2026 03
+test year day:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dir="{{year}}/day{{day}}"
+    
+    if [[ -f "$dir/main.rs" ]]; then
+        cd "{{year}}"
+        cargo test --bin "day{{day}}"
+    elif [[ -f "$dir/main.go" ]]; then
+        cd "$dir"
+        go test ./...
+    elif [[ -f "$dir/solution.py" ]]; then
+        cd "$dir"
+        python -m pytest
+    else
+        echo "No main.rs, main.go, or solution.py found in $dir"
+        exit 1
+    fi
+
