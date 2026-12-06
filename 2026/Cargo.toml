@@ -9,6 +9,7 @@ path = "day01/main.rs"
 
 [dependencies]
 counter = "0.5.7"
+itertools = "0.15.0"
 
 [[bin]]
 name = "day02"
@@ -21,3 +22,7 @@ path = "day03/main.rs"
 [[bin]]
 name = "day04"
 path = "day04/main.rs"
+
+[[bin]]
+name = "day05"
+path = "day05/main.rs"
